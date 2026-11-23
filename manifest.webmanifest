@@ -1,0 +1,53 @@
+{
+  "name": "منصة النحو — الصف الثالث الإعدادي",
+  "short_name": "منصة النحو",
+  "description": "منصة تفاعلية لتعلّم النحو العربي: شرح، أمثلة معربة، وتدريبات متدرجة تعمل دون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f4ed",
+  "theme_color": "#0f766e",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "اختبار مختلط",
+      "short_name": "اختبار",
+      "url": "./index.html#/exam"
+    },
+    {
+      "name": "لوحة التقدم",
+      "short_name": "تقدّمي",
+      "url": "./index.html#/dashboard"
+    }
+  ]
+}

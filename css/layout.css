@@ -1,0 +1,306 @@
+/* ==========================================================================
+   layout.css — هيكل الصفحة: الترويسة، المحتوى، التنقل
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* ------------------------------ الترويسة ------------------------------ */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--bg);
+  background-color: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(140%) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+@supports not (backdrop-filter: blur(4px)) {
+  .app-header {
+    background-color: var(--bg);
+  }
+}
+
+.app-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(150deg, var(--primary) 0%, var(--primary-strong) 100%);
+  color: var(--primary-ink);
+  box-shadow: var(--shadow-sm);
+  flex: none;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand__title {
+  font-weight: 700;
+  font-size: var(--text-lg);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.brand__sub {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.app-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+}
+
+/* --------------------------- التنقل العلوي --------------------------- */
+
+.top-nav {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.top-nav__link {
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-pill);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.top-nav__link:hover {
+  background-color: var(--surface-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.top-nav__link[aria-current="page"] {
+  background-color: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+[data-theme="dark"] .top-nav__link[aria-current="page"] {
+  color: var(--primary);
+}
+
+@media (min-width: 900px) {
+  .top-nav {
+    display: flex;
+  }
+
+  .brand {
+    flex: 0 0 auto;
+  }
+
+  .app-header__actions {
+    order: 3;
+  }
+}
+
+/* ----------------------------- المحتوى ----------------------------- */
+
+.app-main {
+  flex: 1 1 auto;
+  padding-block: var(--space-5) calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + var(--space-6));
+  animation: page-in var(--dur-slow) var(--ease) both;
+}
+
+.app-main:focus {
+  outline: none;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .app-main {
+    padding-block: var(--space-8) var(--space-12);
+  }
+
+  #app {
+    gap: var(--space-6);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------ التذييل ------------------------------ */
+
+.app-footer {
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+/* --------------------------- التنقل السفلي --------------------------- */
+
+.bottom-nav {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background-color: var(--surface);
+  background-color: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+}
+
+@supports not (backdrop-filter: blur(4px)) {
+  .bottom-nav {
+    background-color: var(--surface);
+  }
+}
+
+.bottom-nav__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--bottom-nav-h);
+  padding: var(--space-2) var(--space-1);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--dur) var(--ease);
+}
+
+.bottom-nav__link:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.bottom-nav__link[aria-current="page"] {
+  color: var(--primary-strong);
+}
+
+[data-theme="dark"] .bottom-nav__link[aria-current="page"] {
+  color: var(--primary);
+}
+
+.bottom-nav__link[aria-current="page"] .bottom-nav__icon {
+  background-color: var(--primary-soft);
+}
+
+.bottom-nav__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--dur) var(--ease);
+}
+
+@media (min-width: 900px) {
+  .bottom-nav {
+    display: none;
+  }
+}
+
+/* --------------------------- شبكات مساعدة --------------------------- */
+
+.grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}

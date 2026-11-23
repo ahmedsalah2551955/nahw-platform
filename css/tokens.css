@@ -1,0 +1,186 @@
+/* ==========================================================================
+   tokens.css — متغيرات التصميم
+   كل الألوان والمسافات والخطوط تُعرّف هنا فقط، والباقي يستخدم المتغيرات.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   الخطوط المحلية
+   ضع ملفات woff2 في assets/fonts/ ثم أزل التعليق عن الكتلة التالية.
+   حتى ذلك الحين يعمل التطبيق بخطوط النظام العربية (لا اتصال خارجي في الحالتين).
+   --------------------------------------------------------------------------
+@font-face {
+  font-family: "Cairo";
+  src: url("../assets/fonts/Cairo-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cairo";
+  src: url("../assets/fonts/Cairo-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Amiri";
+  src: url("../assets/fonts/Amiri-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Amiri";
+  src: url("../assets/fonts/Amiri-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+-------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* الخطوط */
+  --font-ui: "Cairo", "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma,
+    system-ui, -apple-system, sans-serif;
+  --font-text: "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Traditional Arabic",
+    "Times New Roman", serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.125rem;
+
+  --leading-ui: 1.7;
+  --leading-text: 2.15;
+
+  /* المسافات */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* الألوان — وضع نهاري */
+  --bg: #f7f4ed;
+  --bg-soft: #efeade;
+  --surface: #fffdf8;
+  --surface-2: #f4efe4;
+  --surface-raised: #ffffff;
+  --ink: #16211f;
+  --ink-soft: #3b4a47;
+  --muted: #6b7a76;
+  --line: #e4ddcf;
+  --line-strong: #d3c9b6;
+
+  --primary: #0f766e;
+  --primary-strong: #0b5b55;
+  --primary-soft: #d8ece7;
+  --primary-ink: #ffffff;
+
+  --accent: #b45309;
+  --accent-soft: #fbead2;
+
+  --success: #15803d;
+  --success-soft: #dcf0e2;
+  --danger: #b91c1c;
+  --danger-soft: #fbe1e1;
+  --warning: #a16207;
+
+  /* ألوان المستويات: أخضر، أخضر فاتح، أصفر، برتقالي، أحمر، بنفسجي، كحلي */
+  --level-1: #15803d;
+  --level-1-soft: #ddf0e3;
+  --level-2: #4d7c0f;
+  --level-2-soft: #e8f0d5;
+  --level-3: #a16207;
+  --level-3-soft: #f8edd2;
+  --level-4: #c2410c;
+  --level-4-soft: #fbe3d7;
+  --level-5: #b91c1c;
+  --level-5-soft: #f9dede;
+  --level-6: #6d28d9;
+  --level-6-soft: #ede4fb;
+  --level-7: #1e3a8a;
+  --level-7-soft: #dfe6f7;
+
+  /* الظلال والحدود */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(35, 30, 18, 0.06);
+  --shadow-md: 0 6px 18px -8px rgba(35, 30, 18, 0.22);
+  --shadow-lg: 0 22px 48px -26px rgba(20, 40, 35, 0.42);
+
+  --ring: 0 0 0 3px rgba(15, 118, 110, 0.32);
+
+  --touch: 48px;
+  --header-h: 66px;
+  --bottom-nav-h: 68px;
+  --page-max: 1120px;
+
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 320ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b1412;
+  --bg-soft: #0f1a18;
+  --surface: #131f1d;
+  --surface-2: #182724;
+  --surface-raised: #1b2b28;
+  --ink: #e9f1ee;
+  --ink-soft: #c6d4d0;
+  --muted: #93a5a0;
+  --line: #24352f;
+  --line-strong: #32463f;
+
+  --primary: #2fae9e;
+  --primary-strong: #45c2b1;
+  --primary-soft: #16352f;
+  --primary-ink: #04211d;
+
+  --accent: #e8a33d;
+  --accent-soft: #33260f;
+
+  --success: #4ade80;
+  --success-soft: #15301f;
+  --danger: #f87171;
+  --danger-soft: #351a1a;
+  --warning: #fbbf24;
+
+  --level-1: #4ade80;
+  --level-1-soft: #14301f;
+  --level-2: #a3d84a;
+  --level-2-soft: #1d2f12;
+  --level-3: #f2c249;
+  --level-3-soft: #322812;
+  --level-4: #fb923c;
+  --level-4-soft: #35200f;
+  --level-5: #f87171;
+  --level-5-soft: #351818;
+  --level-6: #c4b5fd;
+  --level-6-soft: #241a3a;
+  --level-7: #93b4f5;
+  --level-7-soft: #141f36;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 22px -10px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 26px 56px -30px rgba(0, 0, 0, 0.9);
+
+  --ring: 0 0 0 3px rgba(47, 174, 158, 0.4);
+}
