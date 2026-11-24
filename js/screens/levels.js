@@ -136,10 +136,10 @@
     var info = N.session.levelInfo(level) || { name: 'المستوى ' + level, symbol: '', tagline: '' };
     var questions = countQuestions(passages);
     var hasContent = passages.length > 0 && questions > 0;
-    // المستويات ٥ و٦ و٧: تعرض البطاقة حجم الجلسة الفعلية لا مجموع بنك المستوى
+    // كل المستويات: تعرض البطاقة حجم الجلسة الفعلية لا مجموع بنك المستوى
     var shownPassages = passages.length;
     var shownQuestions = questions;
-    if ((level === 5 || level === 6 || level === 7) && hasContent) {
+    if (hasContent) {
       var perSession = Math.min(Math.max(Number(sessionSize) || 5, 1), 10, passages.length);
       shownPassages = perSession;
       shownQuestions = countQuestions(passages.slice(0, perSession));
@@ -522,3 +522,4 @@
   N.screens = N.screens || {};
   N.screens.levels = { render: render };
 })(window.Nahw = window.Nahw || {});
+
