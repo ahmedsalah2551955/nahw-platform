@@ -5,7 +5,7 @@
 'use strict';
 
 /* ارفع رقم النسخة عند تغيير ملفات الهيكل (HTML/CSS/JS) لتحديث الكاش عند المستخدمين. */
-var CACHE_NAME = 'nahw-shell-v13';
+var CACHE_NAME = 'nahw-shell-v14';
 
 var SHELL = [
   './',
