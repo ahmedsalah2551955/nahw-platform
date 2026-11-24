@@ -132,10 +132,18 @@
     });
   }
 
-  function levelCard(lessonId, level, stats, passages) {
+  function levelCard(lessonId, level, stats, passages, sessionSize) {
     var info = N.session.levelInfo(level) || { name: 'المستوى ' + level, symbol: '', tagline: '' };
     var questions = countQuestions(passages);
     var hasContent = passages.length > 0 && questions > 0;
+    // المستوى ٥: تعرض البطاقة حجم الجلسة الفعلية لا مجموع بنك المستوى
+    var shownPassages = passages.length;
+    var shownQuestions = questions;
+    if (level === 5 && hasContent) {
+      var perSession = Math.min(Math.max(Number(sessionSize) || 5, 1), 10, passages.length);
+      shownPassages = perSession;
+      shownQuestions = countQuestions(passages.slice(0, perSession));
+    }
     var playable = stats.unlocked && hasContent;
 
     var card = ui.el('article', {
@@ -168,12 +176,12 @@
         ui.el('span', { class: 'level-card__stat' }, [
           ui.el('span', {
             class: 'level-card__stat-value',
-            text: U.toArabicDigits(passages.length)
+            text: U.toArabicDigits(shownPassages)
           }),
           ui.el('span', { class: 'level-card__stat-label', text: 'قطعة' })
         ]),
         ui.el('span', { class: 'level-card__stat' }, [
-          ui.el('span', { class: 'level-card__stat-value', text: U.toArabicDigits(questions) }),
+          ui.el('span', { class: 'level-card__stat-value', text: U.toArabicDigits(shownQuestions) }),
           ui.el('span', { class: 'level-card__stat-label', text: 'سؤالًا' })
         ])
       ])
@@ -385,7 +393,8 @@
           lessonId,
           level,
           progress.levelStats(state, lessonId, level),
-          data.passagesForLevel(bundle, level)
+          data.passagesForLevel(bundle, level),
+          state.settings.sessionSize
         )
       );
     });
