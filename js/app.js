@@ -95,10 +95,57 @@
     var protocol = window.location.protocol;
     if (protocol !== 'http:' && protocol !== 'https:') return;
 
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function (error) {
-        if (window.console && console.warn) console.warn('[sw] تعذّر التسجيل:', error.message);
+    var lastCheck = 0;
+
+    function showUpdateBanner() {
+      if (document.getElementById('update-banner')) return;
+      var bar = document.createElement('div');
+      bar.id = 'update-banner';
+      bar.setAttribute('role', 'status');
+      bar.style.cssText =
+        'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;display:flex;gap:12px;' +
+        'align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;' +
+        'background:#1f2937;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.3);font:inherit';
+      var text = document.createElement('span');
+      text.textContent = 'في نسخة جديدة من المنصة.';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'تحديث';
+      btn.style.cssText =
+        'border:0;border-radius:8px;padding:8px 16px;background:#fff;color:#111;font:inherit;cursor:pointer';
+      btn.addEventListener('click', function () {
+        window.location.reload();
       });
+      bar.appendChild(text);
+      bar.appendChild(btn);
+      document.body.appendChild(bar);
+    }
+
+    function checkForUpdate() {
+      var now = Date.now();
+      if (now - lastCheck < 10 * 60 * 1000) return;
+      lastCheck = now;
+      navigator.serviceWorker.ready.then(function (reg) {
+        if (reg.active) reg.active.postMessage({ type: 'CHECK_UPDATE' });
+        if (reg.update) reg.update().catch(function () {});
+      });
+    }
+
+    navigator.serviceWorker.addEventListener('message', function (event) {
+      if (event.data && event.data.type === 'UPDATE_READY') showUpdateBanner();
+    });
+
+    window.addEventListener('load', function () {
+      navigator.serviceWorker
+        .register('sw.js')
+        .then(checkForUpdate)
+        .catch(function (error) {
+          if (window.console && console.warn) console.warn('[sw] تعذّر التسجيل:', error.message);
+        });
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') checkForUpdate();
     });
   }
 
