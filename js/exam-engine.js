@@ -106,6 +106,22 @@
     return INFO[kind] || INFO.mixed;
   }
 
+  /** أرقام النوع (عدد الأسئلة والدقائق) من data/exams.js، وإلا من القيم الاحتياطية */
+  function facts(kind) {
+    var base = info(kind) || {};
+    var out = { questions: base.questions, minutes: base.minutes };
+    var exams = N.data && N.data.examsSync ? N.data.examsSync() : null;
+    var list = exams && Array.isArray(exams.kinds) ? exams.kinds : [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].kind === kind) {
+        if (Array.isArray(list[i].questions) && list[i].questions.length) out.questions = Number(list[i].questions[0]);
+        if (Array.isArray(list[i].minutes) && list[i].minutes.length) out.minutes = Number(list[i].minutes[0]);
+        break;
+      }
+    }
+    return out;
+  }
+
   function isKind(kind) {
     return KINDS.indexOf(kind) !== -1;
   }
@@ -589,6 +605,8 @@
     DIFFICULTIES: DIFFICULTIES,
     DEFAULT_WEIGHTS: DEFAULT_WEIGHTS,
     info: info,
+    facts: facts,
+    kindCount: KINDS.length,
     isKind: isKind,
     templateFor: templateFor,
     templates: templates,

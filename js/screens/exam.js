@@ -282,7 +282,7 @@
         ui.el('h3', { class: 'empty-state__title', text: 'لا اختبارات مسجلة بعد' }),
         ui.el('p', {
           class: 'empty-state__text',
-          text: 'ابدأ بأي نوع من الأنواع الثمانية، وستظهر نتيجته هنا وفي لوحة التقدم.'
+          text: 'ابدأ بأي نوع من الأنواع الـ' + U.toArabicDigits(engine.kindCount) + '، وستظهر نتيجته هنا وفي لوحة التقدم.'
         })
       ]);
     }
@@ -329,7 +329,7 @@
     root.appendChild(
       ui.pageHead({
         eyebrow: 'مركز الاختبارات',
-        title: 'ثمانية أنواع من الاختبارات',
+        title: U.toArabicDigits(engine.kindCount) + ' أنواع من الاختبارات',
         subtitle:
           'كل نوع له شروطه وعدد أسئلته ومؤقته ونسبته. النتائج المسجلة تظهر في لوحة التقدم،'
           + ' والاختبارات لا تفتح المستويات إلا اختبار المستوى.'
@@ -412,7 +412,7 @@
         href: '#/daily',
         availability: daily,
         note: daily.available
-          ? 'تحدٍّ جديد اليوم: ' + questionsLabel(7) + ' في ٥ دقائق.'
+          ? 'تحدٍّ جديد اليوم: ' + questionsLabel(engine.facts('daily').questions) + ' في ' + U.toArabicDigits(engine.facts('daily').minutes) + ' دقائق.'
           : daily.reason
       })
     );
@@ -508,7 +508,7 @@
           var total = Number(lesson.counts && lesson.counts.questions) || 0;
           return lessonRow(
             lesson,
-            questionsLabel(total) + ' متاحة · ' + U.arabicPlural(7, { few: 'مستويات', many: 'مستوى' }),
+            questionsLabel(total) + ' متاحة · ' + U.arabicPlural(N.progress.LEVELS.length, { few: 'مستويات', many: 'مستوى' }),
             'ابدأ',
             function () {
               var spec = specFor('quick', { exams: ctx.exams, lessons: [lesson.id] });
@@ -806,7 +806,7 @@
           ui.el('div', { class: 'exam-progress-row' }, [
             ui.el('span', { text: 'المستويات المجتازة' }),
             ui.el('strong', {
-              text: U.toArabicDigits(stats.passedCount) + ' من ' + U.toArabicDigits(7)
+              text: U.toArabicDigits(stats.passedCount) + ' من ' + U.toArabicDigits(N.progress.LEVELS.length)
             })
           ]),
           ui.levelMeter(stats.levels),

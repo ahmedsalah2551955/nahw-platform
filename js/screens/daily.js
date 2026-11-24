@@ -15,8 +15,8 @@
       examData: exams,
       lessons: lessonIds,
       levels: [1, 2, 3, 4, 5, 6, 7],
-      count: 7,
-      minutes: 5
+      count: engine.facts('daily').questions,
+      minutes: engine.facts('daily').minutes
     });
 
     return data.loadBundles(lessonIds).then(function (bundles) {

@@ -228,6 +228,12 @@
     return !!(lesson && lesson.counts && Number(lesson.counts.passages) > 0);
   }
 
+  /** قوالب الاختبارات إن كانت محمّلة بالفعل (بلا انتظار) */
+  function examsSync() {
+    ensureNamespace();
+    return window.NahwData.exams || null;
+  }
+
   /** معلومات البناء إن وُجدت */
   function buildInfo() {
     ensureNamespace();
@@ -305,6 +311,8 @@
     bundleCounts: bundleCounts,
     hasPassages: hasPassages,
     buildInfo: buildInfo,
+    examsSync: examsSync,
+    sectionCount: SECTIONS.length,
     sectionFor: sectionFor,
     sectionById: sectionById,
     placeholderLessons: placeholderLessons,

@@ -15,8 +15,8 @@
       examData: exams,
       lessons: lessonIds,
       levels: [1, 2, 3, 4, 5, 6, 7],
-      count: 40,
-      minutes: 60
+      count: engine.facts('final').questions,
+      minutes: engine.facts('final').minutes
     });
   }
 

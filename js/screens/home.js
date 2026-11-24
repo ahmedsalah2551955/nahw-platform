@@ -224,8 +224,8 @@
     var mistakes = progress.mistakeCount(state);
     var dailyDone = state.daily && state.daily.lastDay === U.dayKey();
     var quick = ui.el('section', { class: 'quick-grid', 'aria-label': 'اختصارات' }, [
-      quickCard('exam', 'الاختبارات', 'ثمانية أنواع بمؤقتاتها', '#/exam'),
-      quickCard('flame', 'تحدي اليوم', dailyDone ? 'أكملت تحدي اليوم' : 'سبعة أسئلة في ٥ دقائق', '#/daily'),
+      quickCard('exam', 'الاختبارات', U.toArabicDigits(N.examEngine.kindCount) + ' أنواع بمؤقتاتها', '#/exam'),
+      quickCard('flame', 'تحدي اليوم', dailyDone ? 'أكملت تحدي اليوم' : U.toArabicDigits(N.examEngine.facts('daily').questions) + ' أسئلة في ' + U.toArabicDigits(N.examEngine.facts('daily').minutes) + ' دقائق', '#/daily'),
       quickCard('alert', 'مراجعة الأخطاء', mistakes ? U.toArabicDigits(mistakes) + ' خطأ للمراجعة' : 'لا أخطاء محفوظة', '#/mistakes'),
       quickCard('chart', 'تقدّمي', 'إحصاءاتك وسلسلتك', '#/dashboard')
     ]);
@@ -257,7 +257,7 @@
             ui.el('span', {
               class: 'text-sm',
               text:
-                'أقسام الدروس الـ٩ ودروسه الـ٥٣ معروضة أدناه. تُفتح الدروس مع إضافة شرحها وأمثلتها وقطع التدريب.'
+                'أقسام الدروس الـ' + U.toArabicDigits(groups.length) + ' ودروسها الـ' + U.toArabicDigits(lessons.length) + ' معروضة أدناه. تُفتح الدروس مع إضافة شرحها وأمثلتها وقطع التدريب.'
             })
           ])
         ])
@@ -270,7 +270,7 @@
         ui.el('h2', { class: 'section-block__title', text: 'أقسام المنهج' }),
         ui.el('span', {
           class: 'chip chip--muted',
-          text: U.toArabicDigits(groups.length) + ' أقسام · ٥٣ درسًا'
+          text: U.toArabicDigits(groups.length) + ' أقسام · ' + U.toArabicDigits(lessons.length) + ' درسًا'
         })
       ])
     ]);
