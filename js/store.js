@@ -31,6 +31,7 @@
       examHistory: [], // [{ kind, title, at, lessons, level, correct, total, percent, passed }]
       totals: { answered: 0, correct: 0, sessions: 0, points: 0 },
       daily: { lastDay: null, attempts: 0, bestPercent: 0, points: 0, lastResult: null },
+      weakness: { lessons: {}, types: {} }, // { lessons: {id: {answered, wrong, lastWrongAt}}, types: {...} }
       certificates: [], // شهادات الاختبار النهائي الناجحة
       lastActivity: null, // { lessonId, level, at }
       meta: { createdAt: null, updatedAt: null }
@@ -71,6 +72,9 @@
     if (!U.isPlainObject(merged.totals)) merged.totals = base.totals;
     if (!U.isPlainObject(merged.daily)) merged.daily = base.daily;
     if (!U.isPlainObject(merged.meta)) merged.meta = base.meta;
+    if (!U.isPlainObject(merged.weakness)) merged.weakness = base.weakness;
+    if (!U.isPlainObject(merged.weakness.lessons)) merged.weakness.lessons = {};
+    if (!U.isPlainObject(merged.weakness.types)) merged.weakness.types = {};
     // توافق v1/v2 المبكر: كان اسم المؤقت examTimer
     if ('examTimer' in merged.settings) {
       merged.settings.defaultTimer = Number(merged.settings.examTimer) || 0;
@@ -232,6 +236,7 @@
       s.totals = fresh.totals;
       s.daily = fresh.daily;
       s.certificates = fresh.certificates;
+      s.weakness = fresh.weakness;
       s.lastActivity = null;
     });
     persistNow();

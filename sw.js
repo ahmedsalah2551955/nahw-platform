@@ -34,6 +34,7 @@ var SHELL = [
   './js/screens/result.js',
   './js/screens/dashboard.js',
   './js/screens/mistakes.js',
+  './js/screens/weakness.js',
   './js/screens/exam.js',
   './js/screens/final.js',
   './js/screens/daily.js',

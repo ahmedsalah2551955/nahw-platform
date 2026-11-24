@@ -506,6 +506,66 @@
     return state;
   }
 
+  /** يسجّل نتيجة كل سؤال أُجيب عنه لكل درس ولكل نوع سؤال (لشاشة نقاط الضعف) */
+  function recordWeakness(state, items, answers) {
+    if (!state || !Array.isArray(items)) return state;
+    if (!U.isPlainObject(state.weakness)) state.weakness = {};
+    if (!U.isPlainObject(state.weakness.lessons)) state.weakness.lessons = {};
+    if (!U.isPlainObject(state.weakness.types)) state.weakness.types = {};
+    var now = new Date().toISOString();
+
+    function bump(group, key, ok) {
+      if (!key) return;
+      var entry = group[key];
+      if (!U.isPlainObject(entry)) entry = group[key] = { answered: 0, wrong: 0, lastWrongAt: null };
+      entry.answered = (Number(entry.answered) || 0) + 1;
+      if (!ok) {
+        entry.wrong = (Number(entry.wrong) || 0) + 1;
+        entry.lastWrongAt = now;
+      }
+    }
+
+    items.forEach(function (item, index) {
+      var record = answers && answers[index];
+      if (!item || !record) return;
+      var ok = !!record.correct;
+      bump(state.weakness.lessons, String(Number(item.lessonId) || 0), ok);
+      bump(state.weakness.types, String(item.type || ''), ok);
+    });
+    return state;
+  }
+
+  /** ترتيب الدروس وأنواع الأسئلة من الأضعف إلى الأقوى (حد أدنى للمحاولات) */
+  function weaknessReport(state, minAnswered) {
+    var min = minAnswered == null ? 3 : minAnswered;
+    var data = (state && state.weakness) || {};
+
+    function rows(group) {
+      var out = [];
+      Object.keys(group || {}).forEach(function (key) {
+        var entry = group[key] || {};
+        var answered = Number(entry.answered) || 0;
+        var wrong = Number(entry.wrong) || 0;
+        if (!answered || key === '0' || key === '') return;
+        out.push({
+          key: key,
+          answered: answered,
+          wrong: wrong,
+          percent: U.percent(answered - wrong, answered),
+          lastWrongAt: entry.lastWrongAt || null,
+          enough: answered >= min
+        });
+      });
+      out.sort(function (a, b) {
+        if (a.enough !== b.enough) return a.enough ? -1 : 1;
+        return a.percent - b.percent || b.wrong - a.wrong;
+      });
+      return out;
+    }
+
+    return { lessons: rows(data.lessons), types: rows(data.types), min: min };
+  }
+
   function mistakeCount(state) {
     return (state.mistakes || []).length;
   }
@@ -604,6 +664,8 @@
     effectiveStreak: effectiveStreak,
     lessonRanking: lessonRanking,
     addMistake: addMistake,
+    recordWeakness: recordWeakness,
+    weaknessReport: weaknessReport,
     removeMistake: removeMistake,
     mistakeCount: mistakeCount,
     hasSeenPassage: hasSeenPassage,

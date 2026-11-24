@@ -158,6 +158,10 @@
                 'ابدأ المراجعة'
               ])
             : null,
+          ui.el('a', { class: 'btn btn--ghost', href: '#/weakness' }, [
+            ui.icon('target', { size: 18 }),
+            'نقاط الضعف'
+          ]),
           ui.el('a', { class: 'btn btn--ghost', href: '#/dashboard' }, [
             ui.icon('chart', { size: 18 }),
             'لوحة التقدم'

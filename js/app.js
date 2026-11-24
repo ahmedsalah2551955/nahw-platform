@@ -18,6 +18,7 @@
     { path: '/result', screen: 'result', title: 'النتيجة' },
     { path: '/dashboard', screen: 'dashboard', title: 'لوحة التقدم' },
     { path: '/mistakes', screen: 'mistakes', title: 'أخطائي' },
+    { path: '/weakness', screen: 'weakness', title: 'نقاط الضعف' },
     { path: '/exam', screen: 'exam', title: 'مركز الاختبارات' },
     { path: '/exam/run', screen: 'exam', title: 'اختبار جارٍ' },
     { path: '/exam/mixed', screen: 'exam', title: 'اختبار مختلط' },

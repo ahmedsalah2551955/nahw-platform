@@ -876,6 +876,8 @@
         state.totals.points = (Number(state.totals.points) || 0) + points;
       }
 
+      N.progress.recordWeakness(state, active.items, active.answers);
+
       if (records.mistakes) {
         wrong.forEach(function (item) {
           N.progress.addMistake(state, {
@@ -1103,6 +1105,14 @@
       state.totals.answered = (Number(state.totals.answered) || 0) + session.answered;
       state.totals.correct = (Number(state.totals.correct) || 0) + correct;
       state.totals.sessions = (Number(state.totals.sessions) || 0) + 1;
+
+      N.progress.recordWeakness(
+        state,
+        session.items.map(function (item) {
+          return { lessonId: item.lessonId || session.lessonId, type: item.type };
+        }),
+        session.answers
+      );
 
       wrong.forEach(function (item) {
         N.progress.addMistake(state, {
