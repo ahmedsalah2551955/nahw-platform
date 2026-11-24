@@ -332,6 +332,92 @@
     );
   }
 
+  /* --------------------------- نسخة احتياطية للتقدم --------------------------- */
+
+  function backupCard() {
+    var fileInput = ui.el('input', {
+      type: 'file',
+      accept: '.json,application/json',
+      'aria-label': 'اختيار ملف التقدم'
+    });
+
+    fileInput.style.display = 'none';
+
+    function pad(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    var exportButton = ui.el(
+      'button',
+      {
+        type: 'button',
+        class: 'btn btn--primary',
+        onclick: function () {
+          var d = new Date();
+          var name = 'nahw-progress-' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.json';
+          var blob = new Blob([store.exportJson()], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 1000);
+          ui.toast('تم تصدير تقدمك.', { type: 'success' });
+        }
+      },
+      [ui.icon('download', { size: 18 }), 'تصدير تقدمي']
+    );
+
+    var importButton = ui.el(
+      'button',
+      {
+        type: 'button',
+        class: 'btn btn--ghost',
+        onclick: function () {
+          fileInput.value = '';
+          fileInput.click();
+        }
+      },
+      [ui.icon('refresh', { size: 18 }), 'استيراد تقدمي']
+    );
+
+    fileInput.addEventListener('change', function () {
+      var file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (!window.confirm('الاستيراد سيستبدل تقدمك الحالي بما في الملف. هل تريد المتابعة؟')) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var result = store.importJson(String(reader.result || ''));
+        if (result.ok) {
+          ui.toast('تم استيراد تقدمك.', { type: 'success' });
+          N.router.navigate('/settings');
+        } else {
+          ui.toast(result.error, { type: 'danger' });
+        }
+      };
+      reader.onerror = function () {
+        ui.toast('تعذّرت قراءة الملف.', { type: 'danger' });
+      };
+      reader.readAsText(file);
+    });
+
+    return ui.card(
+      {
+        title: 'نسخة احتياطية للتقدم',
+        subtitle: 'احفظ تقدمك في ملف، واسترجعه لو مسحت بيانات المتصفح أو غيّرت جهازك.',
+        icon: 'download'
+      },
+      [
+        ui.el('div', { class: 'row' }, [exportButton, importButton]),
+        fileInput
+      ]
+    );
+  }
+
   /* ------------------------------ مسح التقدم ------------------------------ */
 
   function resetCard() {
@@ -522,6 +608,7 @@
     root.appendChild(levelsCard(state));
     root.appendChild(sequenceCard(state));
     root.appendChild(appCard());
+    root.appendChild(backupCard());
     root.appendChild(resetCard());
     root.appendChild(aboutCard(state));
 
@@ -544,3 +631,4 @@
   N.screens = N.screens || {};
   N.screens.settings = { render: render };
 })(window.Nahw = window.Nahw || {});
+
