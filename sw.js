@@ -5,7 +5,7 @@
 'use strict';
 
 /* ارفع رقم النسخة عند تغيير ملفات الهيكل (HTML/CSS/JS) لتحديث الكاش عند المستخدمين. */
-var CACHE_NAME = 'nahw-shell-v14';
+var CACHE_NAME = 'nahw-shell-v15';
 
 var SHELL = [
   './',
@@ -180,3 +180,4 @@ self.addEventListener('fetch', function (event) {
 
   event.respondWith(cacheFirst(request));
 });
+
