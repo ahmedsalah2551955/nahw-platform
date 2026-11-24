@@ -238,6 +238,36 @@
     return state;
   }
 
+  /** يصدّر التقدم كاملًا كنص JSON قابل للحفظ في ملف */
+  function exportJson() {
+    var s = get();
+    return JSON.stringify(
+      { app: 'nahw', version: SCHEMA_VERSION, exportedAt: new Date().toISOString(), state: s },
+      null,
+      2
+    );
+  }
+
+  /** يستورد ملف تقدم سبق تصديره ويستبدل الحالة الحالية. يعيد { ok, error } */
+  function importJson(text) {
+    var obj;
+    try {
+      obj = JSON.parse(text);
+    } catch (e) {
+      return { ok: false, error: 'الملف ليس بصيغة صحيحة.' };
+    }
+    if (!U.isPlainObject(obj) || obj.app !== 'nahw' || !U.isPlainObject(obj.state)) {
+      return { ok: false, error: 'هذا ليس ملف تقدم من منصة النحو.' };
+    }
+    var incoming = obj.state;
+    // ملفات الإصدار الأول تمر عبر الترحيل نفسه
+    state = Number(obj.version) < SCHEMA_VERSION ? migrateLegacy(incoming) : mergeSaved(incoming);
+    if (!state.meta.createdAt) state.meta.createdAt = new Date().toISOString();
+    persistNow();
+    emit();
+    return { ok: true };
+  }
+
   /** يضمن وجود بنية الدرس داخل الحالة ويعيدها */
   function ensureLesson(lessonId) {
     var s = get();
@@ -275,9 +305,12 @@
     setSetting: setSetting,
     subscribe: subscribe,
     resetProgress: resetProgress,
+    exportJson: exportJson,
+    importJson: importJson,
     ensureLesson: ensureLesson,
     saveNow: persistNow,
     isPersistent: isPersistent,
     warnIfMemoryOnly: warnIfMemoryOnly
   };
 })(window.Nahw = window.Nahw || {});
+
