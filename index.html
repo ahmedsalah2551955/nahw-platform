@@ -29,6 +29,9 @@
       try {
         var raw = window.localStorage.getItem('nahw.v2') || window.localStorage.getItem('nahw.v1');
         var theme = raw ? (JSON.parse(raw).settings || {}).theme : 'system';
+        var st = raw ? (JSON.parse(raw).settings || {}) : {};
+        if (st.fontScale === 'large' || st.fontScale === 'xlarge') document.documentElement.setAttribute('data-font', st.fontScale);
+        if (st.highContrast === true) document.documentElement.setAttribute('data-contrast', 'high');
         var dark = theme === 'dark' ||
           (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';

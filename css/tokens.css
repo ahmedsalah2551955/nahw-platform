@@ -184,3 +184,58 @@
 
   --ring: 0 0 0 3px rgba(47, 174, 158, 0.4);
 }
+
+/* --------------------------------------------------------------------------
+   إمكانية الوصول: حجم الخط وتباين الألوان (يُضبطان من الإعدادات)
+   كل الأحجام بوحدة rem، فتكبيرها هنا يكبّر التطبيق كله.
+   -------------------------------------------------------------------------- */
+html[data-font="large"] {
+  font-size: 118%;
+}
+html[data-font="xlarge"] {
+  font-size: 135%;
+}
+
+html[data-contrast="high"] {
+  --ink: #000000;
+  --ink-soft: #111c1a;
+  --muted: #2f3d3a;
+  --line: #8a8070;
+  --line-strong: #4a4336;
+  --primary: #0a5a54;
+  --primary-strong: #063e3a;
+  --accent: #8a3f00;
+  --success: #0f5f2c;
+  --danger: #8f1111;
+  --warning: #7a4a00;
+  --level-1: #0f5f2c;
+  --level-2: #3a5d0b;
+  --level-3: #7a4a00;
+  --level-4: #983208;
+  --level-5: #8f1111;
+  --level-6: #561fb0;
+  --level-7: #14296a;
+  --ring: 0 0 0 4px rgba(0, 0, 0, 0.7);
+}
+html[data-contrast="high"][data-theme="dark"] {
+  --ink: #ffffff;
+  --ink-soft: #f1f6f4;
+  --muted: #d6e2de;
+  --line: #6f8a82;
+  --line-strong: #a9c2ba;
+  --primary: #5fe0cd;
+  --primary-strong: #8cf0e0;
+  --accent: #ffc15e;
+  --success: #7cf0a4;
+  --danger: #ff9a9a;
+  --warning: #ffd34f;
+  --ring: 0 0 0 4px rgba(255, 255, 255, 0.8);
+}
+html[data-contrast="high"] a,
+html[data-contrast="high"] button {
+  text-decoration-thickness: 2px;
+}
+html[data-contrast="high"] :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}

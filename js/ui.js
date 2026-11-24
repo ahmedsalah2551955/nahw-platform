@@ -222,6 +222,18 @@
     return resolved;
   }
 
+  /* ------------------------- إمكانية الوصول ------------------------- */
+
+  function applyA11y(settings) {
+    var s = settings || {};
+    var root = document.documentElement;
+    var scale = ['large', 'xlarge'].indexOf(s.fontScale) >= 0 ? s.fontScale : 'normal';
+    if (scale === 'normal') root.removeAttribute('data-font');
+    else root.setAttribute('data-font', scale);
+    if (s.highContrast === true) root.setAttribute('data-contrast', 'high');
+    else root.removeAttribute('data-contrast');
+  }
+
   function watchSystemTheme(onChange) {
     if (!mediaQuery || !mediaQuery.addEventListener) return function () {};
     var handler = function (event) {
@@ -435,6 +447,7 @@
     toast: toast,
     announce: announce,
     applyTheme: applyTheme,
+    applyA11y: applyA11y,
     resolveTheme: resolveTheme,
     watchSystemTheme: watchSystemTheme,
     setActiveNav: setActiveNav,

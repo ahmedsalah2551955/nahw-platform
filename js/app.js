@@ -66,6 +66,7 @@
   function wireTheme() {
     var preference = (store.get().settings.theme || 'system');
     ui.applyTheme(preference);
+    ui.applyA11y(store.get().settings);
 
     var toggle = document.getElementById('theme-toggle');
     if (toggle) {

@@ -21,7 +21,9 @@
         sessionSize: 5,
         defaultTimer: 0, // مؤقت الاختبار الافتراضي بالدقائق؛ 0 = بدون مؤقت
         examCount: 20,
-        sequenceLock: false // قفل تسلسلي اختياري بين الدروس
+        sequenceLock: false, // قفل تسلسلي اختياري بين الدروس
+        fontScale: 'normal', // normal | large | xlarge: حجم الخط
+        highContrast: false // تباين ألوان أعلى
       },
       lessons: {}, // { "1": { levels: { "1": {best, passed, attempts, solved, stars} }, crown } }
       mistakes: [], // [{ lesson, level, passageId, questionId, at }]
@@ -81,6 +83,8 @@
     }
     merged.settings.defaultTimer = Number(merged.settings.defaultTimer) || 0;
     delete merged.settings.examTimer;
+    if (['normal', 'large', 'xlarge'].indexOf(merged.settings.fontScale) < 0) merged.settings.fontScale = 'normal';
+    merged.settings.highContrast = merged.settings.highContrast === true;
     return merged;
   }
 

@@ -15,6 +15,15 @@
     { value: 'dark', label: 'ليلي' },
     { value: 'system', label: 'حسب النظام' }
   ];
+  var FONT_OPTIONS = [
+    { value: 'normal', label: 'عادي' },
+    { value: 'large', label: 'كبير' },
+    { value: 'xlarge', label: 'كبير جدًا' }
+  ];
+  var CONTRAST_OPTIONS = [
+    { value: 'normal', label: 'عادي' },
+    { value: 'high', label: 'تباين عالٍ' }
+  ];
   var SIZE_OPTIONS = [3, 5, 10];
   var COUNT_OPTIONS = [10, 20, 30];
   var TIMER_OPTIONS = [0, 10, 20, 30];
@@ -49,6 +58,53 @@
   }
 
   /* -------------------------------- المظهر -------------------------------- */
+
+  function accessibilityCard(state) {
+    var fontGroup;
+    var contrastGroup;
+    var fontNow = FONT_OPTIONS.some(function (o) { return o.value === state.settings.fontScale; })
+      ? state.settings.fontScale
+      : 'normal';
+    var contrastNow = state.settings.highContrast === true ? 'high' : 'normal';
+
+    fontGroup = ui.segmented(
+      FONT_OPTIONS,
+      fontNow,
+      function (value) {
+        store.setSetting('fontScale', value);
+        ui.applyA11y(store.get().settings);
+        ui.markSegmented(fontGroup, value);
+        ui.announce('حجم الخط تغيّر');
+      },
+      'حجم الخط'
+    );
+
+    contrastGroup = ui.segmented(
+      CONTRAST_OPTIONS,
+      contrastNow,
+      function (value) {
+        store.setSetting('highContrast', value === 'high');
+        ui.applyA11y(store.get().settings);
+        ui.markSegmented(contrastGroup, value);
+        ui.announce(value === 'high' ? 'تم تفعيل التباين العالي' : 'تم إيقاف التباين العالي');
+      },
+      'التباين'
+    );
+
+    return ui.card(
+      {
+        title: 'سهولة القراءة',
+        subtitle: 'كبّر الخط أو زد وضوح الألوان. يُحفظ اختيارك على هذا الجهاز.',
+        icon: 'sun'
+      },
+      [
+        ui.el('p', { class: 'text-sm', text: 'حجم الخط' }),
+        fontGroup,
+        ui.el('p', { class: 'text-sm', text: 'التباين' }),
+        contrastGroup
+      ]
+    );
+  }
 
   function themeCard(state) {
     var group;
@@ -603,6 +659,7 @@
     );
 
     root.appendChild(themeCard(state));
+    root.appendChild(accessibilityCard(state));
     root.appendChild(practiceCard(state));
     root.appendChild(examCard(state));
     root.appendChild(levelsCard(state));
