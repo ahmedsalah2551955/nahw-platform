@@ -136,10 +136,10 @@
     var info = N.session.levelInfo(level) || { name: 'المستوى ' + level, symbol: '', tagline: '' };
     var questions = countQuestions(passages);
     var hasContent = passages.length > 0 && questions > 0;
-    // المستوى ٥: تعرض البطاقة حجم الجلسة الفعلية لا مجموع بنك المستوى
+    // المستويات ٥ و٦ و٧: تعرض البطاقة حجم الجلسة الفعلية لا مجموع بنك المستوى
     var shownPassages = passages.length;
     var shownQuestions = questions;
-    if (level === 5 && hasContent) {
+    if ((level === 5 || level === 6 || level === 7) && hasContent) {
       var perSession = Math.min(Math.max(Number(sessionSize) || 5, 1), 10, passages.length);
       shownPassages = perSession;
       shownQuestions = countQuestions(passages.slice(0, perSession));
