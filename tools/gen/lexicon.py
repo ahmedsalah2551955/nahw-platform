@@ -193,7 +193,7 @@ PERSONS = [
     Noun("mu3allim", "الْمُعَلِّم", tags=("person",)),
     Noun("walad", "الْوَلَد", tags=("person",)),
     Noun("ab", "الْأَب", tags=("person",)),
-    Noun("umm", "الْأُم", "f", tags=("person",)),
+    Noun("umm", "الْأُمّ", "f", tags=("person",)),
     Noun("akh", "الْأَخ", tags=("person",)),
     Noun("ukht", "الْأُخْت", "f", tags=("person",)),
     Noun("fallah", "الْفَلَّاح", tags=("person",)),
@@ -519,3 +519,4 @@ SIGN_OPTIONS = {
     "gen": ["الكسرة", "الياء", "الفتحة"],
     "jazm": ["السكون", "حذف حرف العلة", "حذف النون"],
 }
+
