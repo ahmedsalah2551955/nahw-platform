@@ -402,8 +402,10 @@ def _irob(token: dict, role: str | None = None, sign: str | None = None) -> str:
     role = _role_text(token["role"]) if role is None else role
     sign = token["sign"] if sign is None else sign
     sign = sign.rstrip(".")
-    if role.endswith("مجرور") and sign.startswith("مجرور "):
-        sign = sign[len("مجرور "):]
+    role_last = role.split()[-1] if role.split() else ""
+    sign_first = sign.split()[0] if sign.split() else ""
+    if role_last and role_last == sign_first:
+        sign = sign[len(sign_first):].lstrip()
     return f"{role} {sign}"
 
 
@@ -565,7 +567,7 @@ def _role_question(token: dict, text: str, tokens: list[dict], rng: random.Rando
         return _mcq(
             f"اخْتَرِ الْإِعْرَابَ الصَّحِيحَ لِكَلِمَةِ «{token['word']}» فِي الْجُمْلَةِ.",
             options, correct_text,
-            f"«{token['word']}» {correct} {token['sign']}",
+            f"«{token['word']}» {_irob(token)}.",
             qtype="parse",
         )
     options = []
