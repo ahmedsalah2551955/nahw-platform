@@ -28,6 +28,7 @@ import content_lib as C  # noqa: E402
 from gen import lexicon as LX  # noqa: E402
 from gen import lexicon_extra  # noqa: E402,F401  (يضيف مفردات للمعجم)
 from gen.lessons_meta import LESSONS as META  # noqa: E402
+from gen import semantics as SEM  # noqa: E402
 from gen.patterns import PATTERNS, harf, lit  # noqa: E402
 from gen.patterns_extra import EXTRA_PATTERNS  # noqa: E402
 from gen.patterns_extra2 import EXTRA2_PATTERNS  # noqa: E402
@@ -330,6 +331,15 @@ def _fill_token(spec: dict, rng: random.Random, slots: dict, used: set) -> dict 
             number_spec = "dual" if ref and ref.get("number") == "dual" else "sg"
         number = {"sing": "sg", "dual": "dual", "pl": "pl"}.get(number_spec, "sg")
         candidates = [entry for entry in adj_pool(spec) if entry.key not in used]
+        ref_noun = None
+        if gender_spec.startswith("agree:"):
+            ref_noun = slots.get(gender_spec.split(":", 1)[1])
+        else:
+            ref_noun = next((tok for tok in slots.values() if tok.get("gender")), None)
+        if ref_noun is not None and ref_noun.get("entry") is not None:
+            ref_key = ref_noun["entry"].key
+            candidates = [entry for entry in candidates
+                          if SEM.adjective_ok(entry.key, ref_key)]
         if not candidates:
             return None
         entry = rng.choice(candidates)
@@ -360,6 +370,8 @@ def instantiate(pattern, rng: random.Random) -> dict | None:
         tokens.append(token)
     words = [token["word"] for token in tokens]
     if len(words) != len(set(words)):
+        return None
+    if not SEM.sentence_ok(tokens):
         return None
     entry_keys = [token["entry"].key for token in tokens if token.get("entry")]
     if len(entry_keys) != len(set(entry_keys)):
@@ -1119,13 +1131,17 @@ def assemble(lesson: int, level: int, rng: random.Random) -> list[dict] | None:
         ]
         if not options:
             break
-        adjunct = rng.choice(options)
         free = [sentence for sentence in sentences
                 if id(sentence) not in touched
                 and not any("ظرف" in token["role"] for token in sentence["tokens"])]
         if not free:
             break
         target = rng.choice(free)
+        options = [adjunct for adjunct in options
+                   if SEM.adjunct_ok(target["tokens"], [token["word"] for token in adjunct])]
+        if not options:
+            continue
+        adjunct = rng.choice(options)
         extra = [dict(token) for token in adjunct]
         words = [token["word"] for token in extra]
         if set(words) & used_words:
@@ -1302,7 +1318,12 @@ def generate(lessons: set[int], levels: set[int], only_missing: bool,
             if only_missing and path.exists():
                 continue
             if path.exists():
-                existing -= texts_in_file(path)
+                mine = texts_in_file(path)
+                others = set()
+                for other_path in PASSAGES.glob("L*/level*.json"):
+                    if other_path != path:
+                        others |= texts_in_file(other_path)
+                existing -= (mine - others)
             passages = build_level(lesson, level, existing, random.Random(
                 20251117 + lesson * 101 + level + int(__import__("os").environ.get("NAHW_SEED_OFFSET", "0"))))
             total_passages += len(passages)
@@ -1347,4 +1368,5 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 

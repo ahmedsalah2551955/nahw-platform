@@ -10416,6 +10416,6 @@ window.NahwData.mastery = {
   "level6": 75
 };
 window.NahwData.build = {
-  "contentHash": "ca3af44db49578dcdf7ae3323d7a863c236683d6575b05c38f116aedeadea27b",
-  "builtAt": "2026-11-26T00:02:15+00:00"
+  "contentHash": "7af30d442bffd557e9ed147fe47291623c61e67c9bacb97c460ec9cf09a7b69e",
+  "builtAt": "2026-11-26T16:35:41+00:00"
 };

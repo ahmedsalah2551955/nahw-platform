@@ -276,7 +276,7 @@ P2.append(Pattern("Y21-la-f", (
 ), focus=(18,), targets=("ISM_LA", "KHABAR_LA")))
 P2.append(Pattern("Y22-la-mudaf", (
     lit("لَا", "حرف نفي للجنس", "مبني على السكون لا محل له من الإعراب.", "حرف"),
-    la_noun("ISM_LA", only=("talib", "fallah", "tajir", "tabib", "najjar", "baia3")),
+    la_noun("ISM_LA", only=("talib",)),
     genk("الْعِلْمِ", "مضاف إليه", "MUDHAF_ILAYH"),
     adj("KHABAR_LA", "خبر لا", "nom", "person", gender="m",
         only=("kasul", "ghafil", "nashit", "mujtahid")),
@@ -677,3 +677,4 @@ P2.append(Pattern("Y55-harf-li", (
 ), focus=(30,), targets=("KHABAR_LI", "MUBTADA")))
 
 EXTRA2_PATTERNS = P2
+
