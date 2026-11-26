@@ -465,8 +465,8 @@ PATTERNS = [
         "P25-passive",
         (
             lit("كُتِبَ", "فعل ماض مبني للمجهول", "مبني على الفتح لا محل له من الإعراب.", "فعل"),
-            noun("NAIB", "نائب فاعل", "nom", "thing",
-                 only=("dars", "risala", "qissa", "waqib")),
+            noun("NAIB", "نائب فاعل", "nom", "thing", gender="m",
+                 only=("dars", "waqib", "kitab")),
             choice("ZARF", [
                 obj("الْيَوْمَ", "مفعول فيه (ظرف زمان)"),
                 obj("صَبَاحًا", "مفعول فيه (ظرف زمان)"),
@@ -481,8 +481,8 @@ PATTERNS = [
         "P26-passive-place",
         (
             lit("فُتِحَ", "فعل ماض مبني للمجهول", "مبني على الفتح لا محل له من الإعراب.", "فعل"),
-            noun("NAIB", "نائب فاعل", "nom", "thing",
-                 only=("bab", "nafidha", "haqiba", "maktab")),
+            noun("NAIB", "نائب فاعل", "nom", "thing", gender="m",
+                 only=("bab", "maktab")),
             harf("فِي"),
             noun("MAJRUR", "اسم مجرور", "gen", "place",
                  only=("madrasa", "hadiqa", "qarya")),

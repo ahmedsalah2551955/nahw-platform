@@ -30,8 +30,9 @@ from gen import lexicon_extra  # noqa: E402,F401  (يضيف مفردات للم�
 from gen.lessons_meta import LESSONS as META  # noqa: E402
 from gen.patterns import PATTERNS, harf, lit  # noqa: E402
 from gen.patterns_extra import EXTRA_PATTERNS  # noqa: E402
+from gen.patterns_extra2 import EXTRA2_PATTERNS  # noqa: E402
 
-PATTERNS = list(PATTERNS) + list(EXTRA_PATTERNS)
+PATTERNS = list(PATTERNS) + list(EXTRA_PATTERNS) + list(EXTRA2_PATTERNS)
 
 CONTENT = C.CONTENT_DIR
 PASSAGES = C.PASSAGES_DIR
