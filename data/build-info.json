@@ -1,7 +1,7 @@
 {
   "schema": "nahw.build/2",
-  "contentHash": "c05ccc8a93e81c5c2d844bd0ecfadc06b9c531e924bef464be1b49abf0a2239c",
-  "builtAt": "2026-11-26T22:46:40+00:00",
+  "contentHash": "31ccabf0cab5009e189299258d17882c942092591e1a31baa729a5250e294161",
+  "builtAt": "2026-11-27T11:34:57+00:00",
   "levels": 7,
   "passagesPerLevel": 10,
   "lessons": 53,
