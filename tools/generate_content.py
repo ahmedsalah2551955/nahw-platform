@@ -526,6 +526,8 @@ def _role_question(token: dict, text: str, tokens: list[dict], rng: random.Rando
     if mode == "pos":
         options = ["اسم", "فعل", "حرف"]
         explain = LX.POS_EXPLAIN[token["pos"]].format(w=token["word"])
+        if token["word"] == "الْآنَ":
+            explain = "«الْآنَ» اسم؛ لأنه ظرف زمان مبني يدخل عليه حرف الجر، مثل «مِنَ الْآنَ»."
         return _mcq(
             f"مَا نَوْعُ كَلِمَةِ «{token['word']}» فِي الْجُمْلَةِ؟",
             options, token["pos"], explain,
@@ -586,6 +588,8 @@ def _sign_question(token: dict, tokens: list[dict], rng: random.Random) -> dict 
     case = token.get("case")
     key = token.get("sign_key")
     if case not in LX.SIGN_OPTIONS or not key:
+        return None
+    if token["word"] == "الْآنَ":  # ظرف مبني على الفتح: لا يُسأل عن «علامة النصب» فيه
         return None
     correct = SIGN_EXPLAIN_WORD.get(key)
     options = [word for word in LX.SIGN_OPTIONS[case] if word != correct]
