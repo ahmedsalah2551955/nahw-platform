@@ -24,7 +24,7 @@ def warn(m): warnings.append(m)
 def load_js(path):
     """يقرأ ملف data/*.js المولّد ويرجع الكائن بعد علامة = الأولى."""
     t = path.read_text(encoding="utf-8")
-    m = re.search(r"^window\.NahwData\.[^=\n]+ = (?=[\[{]\s*$)", t, re.M)
+    m = re.search(r"^window\.NahwData\.[^=\n]+ = (?=[\[{])", t, re.M)
     if not m:
         raise ValueError("لم أجد سطر التعيين")
     obj, _ = json.JSONDecoder().raw_decode(t[m.end():])

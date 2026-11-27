@@ -1324,7 +1324,7 @@ def content_hash() -> str:
 
 def js_value(value) -> str:
     """JSON آمن للاستخدام داخل ملف JavaScript."""
-    raw = json.dumps(value, ensure_ascii=False, indent=2, sort_keys=False)
+    raw = json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=False)
     return raw.replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 
