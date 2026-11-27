@@ -927,33 +927,86 @@ _VARIANTS = [
         "مَا نَوْعُ كَلِمَةِ «{0}» فِي الْجُمْلَةِ؟",
         "«{0}» كَلِمَةٌ مِنْ أَيِّ نَوْعٍ؟",
         "إِلَى أَيِّ قِسْمٍ مِنْ أَقْسَامِ الْكَلَامِ تَنْتَمِي «{0}»؟",
-        "صَنِّفِ الْكَلِمَةَ «{0}»: اسْمٌ أَمْ فِعْلٌ أَمْ حَرْفٌ؟"]),
+        "صَنِّفِ الْكَلِمَةَ «{0}»: اسْمٌ أَمْ فِعْلٌ أَمْ حَرْفٌ؟",
+        "فِي أَيِّ أَقْسَامِ الْكَلَامِ تَدْخُلُ «{0}»؟",
+        "حَدِّدْ نَوْعَ «{0}» مِنْ بَيْنِ الْخِيَارَاتِ.",
+        "الْكَلِمَةُ «{0}» هِيَ:"]),
     (r"^مَا إِعْرَابُ كَلِمَةِ «(.+)» فِي الْجُمْلَةِ؟$", [
         "مَا إِعْرَابُ كَلِمَةِ «{0}» فِي الْجُمْلَةِ؟",
         "أَيُّ مَوْقِعٍ إِعْرَابِيٍّ تَشْغَلُهُ «{0}»؟",
         "كَيْفَ تُعْرَبُ «{0}» فِي هَذِهِ الْقِطْعَةِ؟",
         "حَدِّدْ مَوْقِعَ «{0}» مِنَ الْإِعْرَابِ.",
-        "«{0}» فِي الْقِطْعَةِ تُعْرَبُ:"]),
+        "«{0}» فِي الْقِطْعَةِ تُعْرَبُ:",
+        "مَا الْوَظِيفَةُ النَّحْوِيَّةُ لِـ«{0}» هُنَا؟",
+        "مَاذَا تُعْرَبُ «{0}» فِي هَذَا الْمَوْضِعِ؟",
+        "اخْتَرْ إِعْرَابَ «{0}» الصَّحِيحَ.",
+        "الْكَلِمَةُ «{0}» وَظِيفَتُهَا فِي الْجُمْلَةِ:",
+        "عَيِّنْ مَوْقِعَ «{0}» الْإِعْرَابِيَّ."]),
     (r"^بِمَ (رُفِعَتْ|نُصِبَتْ|جُرَّتْ|جُزِمَتْ) كَلِمَةُ «(.+)» فِي الْجُمْلَةِ؟$", [
         "بِمَ {0} كَلِمَةُ «{1}» فِي الْجُمْلَةِ؟",
         "مَا عَلَامَةُ {2} «{1}» فِي الْجُمْلَةِ؟",
         "مَا الَّذِي دَلَّ عَلَى {2} «{1}»؟",
-        "اخْتَرْ عَلَامَةَ {2} «{1}» الصَّحِيحَةَ."]),
+        "اخْتَرْ عَلَامَةَ {2} «{1}» الصَّحِيحَةَ.",
+        "مَا سَبَبُ {2} «{1}» فِي الْجُمْلَةِ؟",
+        "كَيْفَ ظَهَرَتْ عَلَامَةُ {2} «{1}»؟",
+        "عَلَامَةُ {2} «{1}» هِيَ:"]),
     (r"^اخْتَرِ الْإِعْرَابَ الصَّحِيحَ لِكَلِمَةِ «(.+)» فِي الْجُمْلَةِ\.$", [
         "اخْتَرِ الْإِعْرَابَ الصَّحِيحَ لِكَلِمَةِ «{0}» فِي الْجُمْلَةِ.",
         "أَيُّ الْإِعْرَابَاتِ الْآتِيَةِ صَحِيحٌ لِكَلِمَةِ «{0}»؟",
         "أَعْرِبْ «{0}» بِاخْتِيَارِ الْإِجَابَةِ الصَّحِيحَةِ.",
-        "كَيْفَ تُعْرَبُ «{0}» إِعْرَابًا كَامِلًا؟"]),
+        "كَيْفَ تُعْرَبُ «{0}» إِعْرَابًا كَامِلًا؟",
+        "أَيُّ إِعْرَابٍ يُنَاسِبُ «{0}» فِي الْجُمْلَةِ؟",
+        "اخْتَرِ الصَّوَابَ فِي إِعْرَابِ «{0}».",
+        "الْإِعْرَابُ الْكَامِلُ لِكَلِمَةِ «{0}» هُوَ:"]),
     (r"^أَكْمِلِ الْفَرَاغَ بِالْكَلِمَةِ الصَّحِيحَةِ: (.+)$", [
         "أَكْمِلِ الْفَرَاغَ بِالْكَلِمَةِ الصَّحِيحَةِ: {0}",
         "ضَعْ فِي الْفَرَاغِ الْكَلِمَةَ بِحَرَكَتِهَا الصَّحِيحَةِ: {0}",
         "مَا الْكَلِمَةُ الَّتِي تَصِحُّ فِي الْفَرَاغِ؟ {0}",
-        "اخْتَرِ مَا يُتِمُّ الْجُمْلَةَ تَمَامًا: {0}"]),
+        "اخْتَرِ مَا يُتِمُّ الْجُمْلَةَ تَمَامًا: {0}",
+        "الْكَلِمَةُ الْمُنَاسِبَةُ لِلْفَرَاغِ هِيَ: {0}",
+        "أَتْمِمِ الْجُمْلَةَ بِالْكَلِمَةِ الصَّحِيحَةِ ضَبْطًا: {0}",
+        "اخْتَرِ الضَّبْطَ الصَّحِيحَ لِلْكَلِمَةِ النَّاقِصَةِ: {0}",
+        "أَيُّ الْخِيَارَاتِ يَمْلَأُ الْفَرَاغَ فِي: {0}"]),
     (r"^اضْغَطْ عَلَى الْكَلِمَةِ الَّتِي تَدُلُّ عَلَى «(.+)» فِي الْقِطْعَةِ\.$", [
         "اضْغَطْ عَلَى الْكَلِمَةِ الَّتِي تَدُلُّ عَلَى «{0}» فِي الْقِطْعَةِ.",
         "ابْحَثْ فِي الْقِطْعَةِ عَنِ «{0}» وَاضْغَطْ عَلَيْهِ.",
-        "أَيْنَ تَجِدُ «{0}» فِي الْقِطْعَةِ؟ اضْغَطْ عَلَيْهِ."]),
+        "أَيْنَ تَجِدُ «{0}» فِي الْقِطْعَةِ؟ اضْغَطْ عَلَيْهِ.",
+        "حَدِّدْ فِي الْقِطْعَةِ الْكَلِمَةَ الَّتِي تُمَثِّلُ «{0}».",
+        "أَيُّ كَلِمَةٍ فِي الْقِطْعَةِ تَقُومُ بِدَوْرِ «{0}»؟ اضْغَطْ عَلَيْهَا.",
+        "لَوِّنْ بِالضَّغْطِ الْكَلِمَةَ الَّتِي إِعْرَابُهَا «{0}».",
+        "اخْتَرْ مِنَ الْقِطْعَةِ كَلِمَةً إِعْرَابُهَا «{0}»."]),
+    (r"^فِي الْقِطْعَةِ خَطَأٌ فِي كَلِمَةِ «(.+)»\. اخْتَرِ التَّصْحِيحَ الصَّحِيحَ\.$", [
+        "فِي الْقِطْعَةِ خَطَأٌ فِي كَلِمَةِ «{0}». اخْتَرِ التَّصْحِيحَ الصَّحِيحَ.",
+        "وَقَعَ خَطَأٌ فِي ضَبْطِ «{0}». مَا الصَّوَابُ؟",
+        "كَلِمَةُ «{0}» فِي الْقِطْعَةِ غَيْرُ صَحِيحَةٍ. أَيُّ الْخِيَارَاتِ تُصَحِّحُهَا؟",
+        "صَحِّحْ كَلِمَةَ «{0}» الَّتِي وَرَدَتْ خَطَأً.",
+        "اكْتَشَفْنَا خَطَأً فِي «{0}»؛ اخْتَرِ الصَّوَابَ."]),
+    (r"^اخْتَرِ الْجُمْلَةَ الصَّحِيحَةَ فِي إِعْرَابِ كَلِمَةِ «(.+)»\.$", [
+        "اخْتَرِ الْجُمْلَةَ الصَّحِيحَةَ فِي إِعْرَابِ كَلِمَةِ «{0}».",
+        "أَيُّ الْعِبَارَاتِ الْآتِيَةِ تُعْرِبُ «{0}» إِعْرَابًا صَحِيحًا؟",
+        "اخْتَرِ الْعِبَارَةَ الَّتِي تُصِيبُ فِي إِعْرَابِ «{0}».",
+        "أَيُّ الْخِيَارَاتِ الْآتِيَةِ تَصِفُ إِعْرَابَ «{0}» وَصْفًا سَلِيمًا؟"]),
 ]
+
+
+GLOBAL_SEEN: set = set()
+RELAX = [False]
+
+
+def _qkey(question: dict) -> tuple:
+    import re as _re
+    prompt = question.get("prompt", "")
+    qtype = question["type"]
+    m = _re.search(r"«([^»]+)»", prompt)
+    base = m.group(1) if m else prompt
+    if qtype == "fill":
+        mm = _re.search(r"[^:؟]*___[^:؟]*", prompt)
+        base = mm.group(0).strip() if mm else prompt
+    opts = question.get("options")
+    if opts:
+        ans = opts[question["answer"]] if isinstance(question["answer"], int) else question["answer"]
+        return (qtype, base, frozenset(opts), ans)
+    return (qtype, base, question.get("answer"))
 
 
 def _vary_prompt(prompt: str, rng: random.Random) -> str:
@@ -988,9 +1041,21 @@ def build_questions(lesson: int, level: int, sentences: list[dict],
         6: ["parse", "fill", "role", "tap", "sign"],
         7: ["parse", "correct", "transform", "fill", "role", "tap"],
     }[level]
+    if lesson >= 31:
+        alt = {
+            2: [["role", "tap"], ["fill", "tap"], ["role", "fill"]],
+            3: [["role", "sign", "tap"], ["fill", "role", "tap"], ["role", "fill", "sign"], ["fill", "sign", "tap"]],
+            4: [["role", "fill", "tap", "transform"], ["fill", "role", "fill", "tap"], ["fill", "sign", "role", "transform"]],
+            5: [["parse", "correct", "fill", "transform", "sign"], ["parse", "correct", "fill", "fill", "role"], ["fill", "correct", "parse", "transform", "tap"]],
+            6: [["parse", "fill", "role", "tap", "sign"], ["fill", "parse", "fill", "role", "sign"], ["parse", "fill", "fill", "tap", "role"]],
+            7: [["parse", "correct", "transform", "fill", "role", "tap"], ["parse", "correct", "transform", "fill", "fill", "sign"], ["fill", "correct", "transform", "parse", "tap", "fill"]],
+        }
+        if level in alt:
+            plans = rng.choice(alt[level])
     questions: list[dict] = []
     used: set[int] = set()
     seen: set[tuple] = set()
+    local_keys: list = []
 
     error_token_id = id(error["token"]) if error else None
     error_sentence = error["sentence"] if error else None
@@ -1040,6 +1105,10 @@ def build_questions(lesson: int, level: int, sentences: list[dict],
             if question is None:
                 continue
             question["prompt"] = _vary_prompt(question["prompt"], rng)
+            if lesson >= 31 and ((_qkey(question) in GLOBAL_SEEN and not (
+                    RELAX[0] and question["type"] in ("correct", "transform")))
+                                 or _qkey(question) in {k for k in local_keys}):
+                continue
             signature = (
                 question.get("prompt"),
                 tuple(question.get("options") or []),
@@ -1048,6 +1117,7 @@ def build_questions(lesson: int, level: int, sentences: list[dict],
             if signature in seen:
                 continue
             seen.add(signature)
+            local_keys.append(_qkey(question))
             used.add(id(token))
             questions.append(question)
             return True
@@ -1073,7 +1143,9 @@ def build_questions(lesson: int, level: int, sentences: list[dict],
                 break
         if not added:
             break
-    return questions[:target]
+    questions = questions[:target]
+    build_questions.last_keys = [_qkey(q) for q in questions]
+    return questions
 
 
 # ---------------------------------------------------------------------------
@@ -1174,6 +1246,7 @@ def build_level(lesson: int, level: int, existing: set[str],
     attempts = 0
     while len(passages) < C.PASSAGES_PER_LEVEL:
         attempts += 1
+        RELAX[0] = attempts > 1200
         if attempts > 4000:
             raise SystemExit(
                 f"تعذر إنتاج ١٠ قطع فريدة للدرس {lesson} المستوى {level} "
@@ -1194,9 +1267,14 @@ def build_level(lesson: int, level: int, existing: set[str],
         questions = build_questions(lesson, level, sentences, error, rng)
         if len(questions) != QUESTION_COUNTS[level]:
             continue
+        if any(need not in {q["type"] for q in questions}
+               for need in C.LEVEL_REQUIRED_TYPES.get(level, ())):
+            continue
         for index, question in enumerate(questions, start=1):
             question["id"] = f"q{index}"
         existing.add(key)
+        if lesson >= 31:
+            GLOBAL_SEEN.update(build_questions.last_keys)
         sequence = len(passages) + 1
         passages.append({
             "id": f"L{lesson:02d}-L{level}-{sequence:04d}",
@@ -1314,6 +1392,7 @@ def generate(lessons: set[int], levels: set[int], only_missing: bool,
     existing = read_existing_texts()
     total_passages = 0
     for lesson in sorted(lessons):
+        GLOBAL_SEEN.clear()
         lesson_dir = PASSAGES / f"L{lesson:02d}"
         for level in sorted(levels):
             path = lesson_dir / f"level{level}.json"
