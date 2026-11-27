@@ -42,7 +42,11 @@ var SHELL = [
   './js/app.js',
   './assets/icons/favicon.svg',
   './assets/icons/icon-192.png',
-  './assets/icons/icon-512.png'
+  './assets/icons/icon-512.png',
+  './assets/fonts/Cairo-Regular.woff2',
+  './assets/fonts/Cairo-Bold.woff2',
+  './assets/fonts/Amiri-Regular.woff2',
+  './assets/fonts/Amiri-Bold.woff2'
 ];
 
 function toHex(buffer) {

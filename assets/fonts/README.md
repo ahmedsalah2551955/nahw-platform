@@ -10,21 +10,10 @@
 (`Noto Kufi Arabic`، `Segoe UI`، `Tahoma` للواجهة، و`Traditional Arabic` أو
 `Noto Naskh Arabic` للنصوص)، فلا تظهر أخطاء في وحدة التحكم.
 
-## تفعيل الخطوط المحلية
+## الحالة
 
-1. نزّل ملفات الخطوط بصيغة `woff2` (Cairo وAmiri، وزن 400 و700) من مصدرهما الرسمي.
-2. ضعها في هذا المجلد بالأسماء التالية:
-
-```text
-assets/fonts/Cairo-Regular.woff2
-assets/fonts/Cairo-Bold.woff2
-assets/fonts/Amiri-Regular.woff2
-assets/fonts/Amiri-Bold.woff2
-assets/fonts/OFL.txt
-```
-
-3. أزل التعليق عن كتلة `@font-face` في أعلى `css/tokens.css`.
-4. أعد تحميل الصفحة، وتأكد من ظهور الخطوط في تبويب الشبكة داخل أدوات المطور.
-
-الخطان مرخّصان بترخيص SIL Open Font License؛ احتفظ بنص الترخيص في `OFL.txt` وأشِر إليه
-في شاشة «عن التطبيق» عند إضافتها.
+الخطوط مفعّلة. الملفات الأربعة (Cairo وAmiri بوزني 400 و700) مجموعة جزئية بصيغة woff2:
+الحروف العربية بكل أشكالها وعلامات التشكيل واللاتينية الأساسية والترقيم. مصدرها
+مستودع Google Fonts الرسمي، وتراخيصها في `OFL-Cairo.txt` و`OFL-Amiri.txt` (SIL OFL 1.1).
+الرموز الزخرفية القليلة (مثل ★ و■) تأتي من خط النظام.
+الملفات مدرجة في قائمة التخزين المسبق داخل `sw.js`.
