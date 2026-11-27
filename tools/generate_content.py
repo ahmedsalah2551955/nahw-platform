@@ -1173,6 +1173,18 @@ def review_patterns(lesson: int) -> list:
             if lesson not in pattern.focus and any(focus < lesson for focus in pattern.focus)]
 
 
+def agreement_error(tokens: list[dict]) -> bool:
+    """مبتدأ مؤنث (ينتهي بتاء مربوطة) يليه فعل مضارع مذكر، أو العكس: مرفوض."""
+    for first, second in zip(tokens, tokens[1:]):
+        if first.get("role") == "مبتدأ" and second.get("role") == "فعل مضارع":
+            bare = "".join(ch for ch in first["word"] if "\u0621" <= ch <= "\u064A")
+            fem = bare.endswith("ة") and not bare.endswith("ات")
+            lead = second["word"][:1]
+            if (fem and lead == "ي") or (not fem and lead == "ت" and not bare.endswith("ات")):
+                return True
+    return False
+
+
 def assemble(lesson: int, level: int, rng: random.Random) -> list[dict] | None:
     focus = focus_patterns(lesson)
     review = review_patterns(lesson)
@@ -1238,6 +1250,9 @@ def assemble(lesson: int, level: int, rng: random.Random) -> list[dict] | None:
         used_words.update(words)
         touched.add(id(target))
         added_count += 1
+    for sentence in sentences:
+        if agreement_error(sentence["tokens"]):
+            return None
     text = _sentence_text(sentences)
     words = C.word_count(text)
     if not low <= words <= high:
@@ -1281,6 +1296,8 @@ def build_level(lesson: int, level: int, existing: set[str],
         if any(need not in {q["type"] for q in questions}
                for need in C.LEVEL_REQUIRED_TYPES.get(level, ())):
             continue
+        if error is not None and "correct" not in {q["type"] for q in questions}:
+            continue  # نص فيه خطأ مقصود بلا سؤال تصحيح يظهر كخطأ حقيقي
         for index, question in enumerate(questions, start=1):
             question["id"] = f"q{index}"
         existing.add(key)
