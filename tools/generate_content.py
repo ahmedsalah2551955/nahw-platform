@@ -991,6 +991,7 @@ _VARIANTS = [
 
 GLOBAL_SEEN: set = set()
 RELAX = [False]
+ALT_LESSONS: set = set()
 
 
 def _qkey(question: dict) -> tuple:
@@ -1041,7 +1042,7 @@ def build_questions(lesson: int, level: int, sentences: list[dict],
         6: ["parse", "fill", "role", "tap", "sign"],
         7: ["parse", "correct", "transform", "fill", "role", "tap"],
     }[level]
-    if lesson >= 31:
+    if lesson >= 31 or lesson in ALT_LESSONS:
         alt = {
             2: [["role", "tap"], ["fill", "tap"], ["role", "fill"]],
             3: [["role", "sign", "tap"], ["fill", "role", "tap"], ["role", "fill", "sign"], ["fill", "sign", "tap"]],
@@ -1076,6 +1077,12 @@ def build_questions(lesson: int, level: int, sentences: list[dict],
             candidates = [token for token in tokens if id(token) != error_token_id
                           and id(token) not in skip]
         rng.shuffle(candidates)
+        if kind == "fill" and lesson in ALT_LESSONS:
+            have = {id(t) for t in candidates}
+            extra = [t for t in tokens if id(t) not in have and id(t) not in used
+                     and id(t) != error_token_id and t.get("entry") is not None]
+            rng.shuffle(extra)
+            candidates = candidates + extra
         for token in candidates:
             question = None
             if kind == "role":
