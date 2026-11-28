@@ -625,7 +625,7 @@
     return ui.card(
       {
         title: 'عن التطبيق',
-        subtitle: 'منصة النحو — الصف الثالث الإعدادي.',
+        subtitle: 'منصة النحو.',
         icon: 'book'
       },
       [

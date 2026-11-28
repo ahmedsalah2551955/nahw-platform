@@ -93,7 +93,7 @@
         title = null;
       }
     }
-    return title ? title + ' — منصة النحو' : 'منصة النحو — الصف الثالث الإعدادي';
+    return title ? title + ' — منصة النحو' : 'منصة النحو';
   }
 
   function renderError(container, error) {

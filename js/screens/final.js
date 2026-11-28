@@ -46,7 +46,7 @@
   function certificateCard(cert) {
     return ui.el('section', { class: 'certificate', id: 'final-certificate' }, [
       ui.el('div', { class: 'certificate__ornament', 'aria-hidden': 'true' }, ['✦']),
-      ui.el('p', { class: 'certificate__eyebrow', text: 'منصة النحو — الصف الثالث الإعدادي' }),
+      ui.el('p', { class: 'certificate__eyebrow', text: 'منصة النحو' }),
       ui.el('h2', { class: 'certificate__title', text: 'شهادة إتمام الاختبار النهائي' }),
       ui.el('p', {
         class: 'certificate__text',
